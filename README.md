@@ -34,3 +34,52 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### Production setup
+
+Run every file in `supabase/migrations/` in filename order in the Supabase SQL
+Editor, then run `supabase/seed.sql` if you want the demo catalog. Confirm that
+the `product-images` bucket exists and is public, Google is enabled under
+Authentication → Providers, and `https://YOUR_DOMAIN/auth/callback` is
+allow-listed under Authentication → URL Configuration.
+
+Import this repository into Vercel as a Next.js project. Do not commit
+`.env.local`. Add these variables for Production (and Preview if needed):
+
+```text
+NEXT_PUBLIC_APP_URL=https://YOUR_DOMAIN
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_publishable_or_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_server_only_service_role_or_secret_key
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_smtp_account
+SMTP_PASS=your_smtp_app_password
+MAIL_FROM=Salah Auto Parts <your_smtp_account>
+SHOP_NOTIFY_EMAIL=shop@example.com
+NEXT_PUBLIC_CURRENCY=MAD
+NEXT_PUBLIC_SHOP_PHONE=+212...
+```
+
+Use the Supabase project URL, not the `/rest/v1/` URL. After adding a custom
+domain in Vercel, set `NEXT_PUBLIC_APP_URL` to that exact HTTPS origin and add
+the same origin to Supabase Authentication → URL Configuration. Redeploy after
+changing environment variables.
+
+Before sharing the URL, test browsing and images, email/Google sign-in, cart
+checkout, purchaser and shop email delivery, and `/admin/products` image upload.
+Vercel function logs are available under the deployment's **Functions** tab.
+
+### Mobile app readiness
+
+The web app already uses Supabase as its shared backend: Auth, PostgreSQL,
+Storage, and Row Level Security. A future mobile app can use the same project
+and accounts with the same Supabase URL and publishable/anon key. Never ship
+`SUPABASE_SERVICE_ROLE_KEY`, SMTP credentials, or other server-only variables in
+a mobile binary.
+
+The current cart is browser-local Zustand state. Before building a synchronized
+mobile cart, add a server-backed cart table keyed by `auth.uid()` (or sync the
+local cart into that table at sign-in). Orders already use the shared
+`public.orders` and `public.order_items` tables, so web and mobile orders can
+share one history.

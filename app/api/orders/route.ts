@@ -4,6 +4,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import { sendOrderConfirmation, sendShopNotification, type MailOrder, type MailOrderItem } from '@/lib/mailer'
 
+export const runtime = 'nodejs'
+
 export async function POST(request: Request) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
