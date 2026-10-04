@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { ProductListItem } from '@/lib/types'
 import type { FitStatus } from '@/lib/types'
 import { FitBadge } from '@/components/fit-badge'
-import { storageImageUrl } from '@/lib/image-url'
+import { primaryImagePath, storageImageUrl } from '@/lib/image-url'
 import { formatPrice } from '@/lib/constants'
 import { AddToCartButton } from '@/components/add-to-cart-button'
 
@@ -13,7 +13,8 @@ export function ProductCard({
   product: ProductListItem
   fitStatus: FitStatus
 }) {
-  const image = product.images[0] ? storageImageUrl(product.images[0]) : ''
+  const imagePath = primaryImagePath(product.images)
+  const image = imagePath ? storageImageUrl(imagePath) : ''
   const inStock = product.stock_quantity > 0
 
   return (

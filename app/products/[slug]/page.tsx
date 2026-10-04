@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { AddToCartButton } from '@/components/add-to-cart-button'
 import { formatPrice } from '@/lib/constants'
-import { storageImageUrl } from '@/lib/image-url'
+import { primaryImagePath, storageImageUrl } from '@/lib/image-url'
 import { createClient } from '@/lib/supabase/server'
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -16,7 +16,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   if (error) throw error
   if (!product) notFound()
-  const image = product.images?.[0] ? storageImageUrl(product.images[0]) : null
+  const imagePath = primaryImagePath(product.images)
+  const image = imagePath ? storageImageUrl(imagePath) : null
 
   return (
     <main className="mx-auto grid max-w-5xl gap-8 p-4 py-10 md:grid-cols-2">

@@ -13,3 +13,8 @@ export function storageImageUrl(path: string): string {
   const { url } = getSupabaseUrl()
   return `${url}/storage/v1/object/public/product-images/${path.replace(/^\/+/, '')}`
 }
+
+export function primaryImagePath(images: string[] | null | undefined): string | null {
+  const path = images?.find((image) => image && !image.startsWith('/placeholder-'))
+  return path ?? null
+}

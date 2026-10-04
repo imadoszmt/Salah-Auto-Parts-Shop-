@@ -4,9 +4,8 @@ import { createClient } from '@/lib/supabase/server'
 
 /**
  * Server-side guard for /admin pages and admin server actions.
- * Redirects signed-out users to /login, and non-admin signed-in users get a 403
- * via notFound() (avoids leaking that admin area exists to non-admins beyond
- * what the /admin route itself already implies).
+ * Redirects signed-out users to /login. Admin status is taken from the verified
+ * JWT metadata first, with the database RPC as a compatibility check.
  * Returns the verified user id on success.
  */
 export async function requireAdmin() {
@@ -17,11 +16,16 @@ export async function requireAdmin() {
 
   if (!user) redirect('/login?next=/admin')
 
-  const { data } = await supabase.rpc('is_admin')
-  const isAdmin = Boolean(data)
+  const { data, error } = await supabase.rpc('is_admin')
+  if (error) {
+    console.error('Unable to verify admin status:', error.message)
+  }
+
+  const isAdmin =
+    user.app_metadata?.role === 'admin' || Boolean(data)
 
   if (!isAdmin) {
-    // 403-ish: treat as "not found" for the admin area so we don't advertise it.
+    console.error(`Admin access denied for user ${user.id}. Set app_metadata.role to admin and sign in again.`)
     notFound()
   }
 
