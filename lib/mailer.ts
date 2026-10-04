@@ -101,7 +101,7 @@ export async function sendShopNotification(
   order: MailOrder,
   items: MailOrderItem[]
 ) {
-  const notifyTo = process.env.SHOP_NOTIFY_EMAIL
+  const notifyTo = process.env.SHOP_NOTIFY_EMAIL?.trim()
   if (!notifyTo) return
 
   const { html, text } = renderShopNotification({ ...order, items })

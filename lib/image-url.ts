@@ -1,3 +1,5 @@
+import { getSupabaseUrl } from '@/lib/supabase/config'
+
 /**
  * Resolves a product image path to a public Supabase Storage URL.
  * Image paths are stored as simple relative paths (e.g. "brake-pads/brake-pads-001.jpg")
@@ -8,7 +10,6 @@
  * validation. Alt text is always required at call sites.
  */
 export function storageImageUrl(path: string): string {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  if (!url) return ''
+  const { url } = getSupabaseUrl()
   return `${url}/storage/v1/object/public/product-images/${path.replace(/^\/+/, '')}`
 }
