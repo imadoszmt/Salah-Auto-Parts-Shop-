@@ -1,4 +1,5 @@
 'use client'
+/* eslint-disable react-hooks/set-state-in-effect */
 import { useEffect, useState } from 'react'
 import { Car, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'

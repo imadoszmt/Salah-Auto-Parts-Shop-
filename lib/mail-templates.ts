@@ -16,7 +16,15 @@ const currency = process.env.NEXT_PUBLIC_CURRENCY ?? "USD"
 const fmt = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency }).format(n)
 
-function itemsTableHtml(items: any[]) {
+type MailItem = {
+  name: string
+  sku: string
+  quantity: number
+  unit_price: number
+  subtotal: number
+}
+
+function itemsTableHtml(items: MailItem[]) {
   const rows = items
     .map(
       (i) => `
@@ -86,7 +94,7 @@ export function renderOrderConfirmation(data: {
   shipping_address: Record<string, unknown>
   total_amount: number
   notes?: string | null
-  items: any[]
+  items: MailItem[]
 }) {
   const { order_number, public_token, customer_name, shipping_address, total_amount, items } = data
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? ""
@@ -124,7 +132,7 @@ export function renderShopNotification(data: {
   shipping_address: Record<string, unknown>
   total_amount: number
   notes?: string | null
-  items: any[]
+  items: MailItem[]
 }) {
   const { order_number, customer_name, email, phone, shipping_address, total_amount, notes, items } = data
 

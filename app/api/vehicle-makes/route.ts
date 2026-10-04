@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'year required' }, { status: 400 })
   }
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data, error } = await supabase.rpc('get_distinct_makes', { year })
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json((data as { make: string }[]).map((r) => r.make))

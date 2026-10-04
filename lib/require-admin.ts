@@ -10,7 +10,7 @@ import { createClient } from '@/lib/supabase/server'
  * Returns the verified user id on success.
  */
 export async function requireAdmin() {
-  const supabase = createClient()
+  const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()

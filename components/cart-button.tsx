@@ -1,6 +1,5 @@
 'use client'
 import { ShoppingCart } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { useCartStore, selectCartCount } from '@/stores/cart'
 import { useHydrated } from '@/stores/use-hydrated'
 

@@ -84,9 +84,6 @@ export async function sendOrderConfirmation(
   order: MailOrder,
   items: MailOrderItem[]
 ) {
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? ""
-  const orderLink = `${appUrl}/order/${order.public_token}`
-
   const { html, text } = renderOrderConfirmation({ ...order, items })
 
   await sendMail({

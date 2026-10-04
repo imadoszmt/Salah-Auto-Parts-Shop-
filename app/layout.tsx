@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
@@ -24,14 +25,14 @@ export const metadata: Metadata = {
     "Quality auto parts and fluids. Pick the part, check if it fits, and we'll arrange payment and delivery with you directly.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"">) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   const user = await getHeaderUser();
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Header user={user} />
         <main className="flex-1">{children}</main>
         <Footer />

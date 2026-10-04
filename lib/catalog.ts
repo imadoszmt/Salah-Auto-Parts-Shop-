@@ -11,7 +11,6 @@ export type ListProductsParams = {
   vehicle?: { year: number; make: string; model: string } | null
 }
 
-const normalizeSku = (s: string) => s.toLowerCase().replace(/[\s-]/g, '')
 
 function buildSearchOrFilter(q: string, skuNormalizedMatchIds: string[]) {
   const parts = [
@@ -26,7 +25,7 @@ function buildSearchOrFilter(q: string, skuNormalizedMatchIds: string[]) {
 }
 
 export async function listCategories(): Promise<Category[]> {
-  const supabase = createClient()
+  const supabase = await createClient()
   const { data, error } = await supabase.from('categories').select('*').order('name')
   if (error) throw error
   return data ?? []
@@ -35,11 +34,13 @@ export async function listCategories(): Promise<Category[]> {
 export async function listProducts(params: ListProductsParams = {}) {
   const { search, categorySlug, sort = 'featured', page = 1, pageSize = 24, vehicle } = params
 
-  const supabase = createClient()
+  const supabase = await createClient()
 
   let query = supabase
     .from('products')
-    .select('id, sku, slug, name, price, stock_quantity, brand, images, is_universal, is_active, category')
+    .select('id, sku, slug, name, price, stock_quantity, brand, images, is_universal, is_active, category', {
+      count: 'exact',
+    })
     .eq('is_active', true)
 
   if (categorySlug) {
@@ -114,7 +115,7 @@ export async function listProducts(params: ListProductsParams = {}) {
   const from = (page - 1) * pageSize
   const to = from + pageSize - 1
 
-  const { data, error, count } = await query.range(from, to).count('exact')
+  const { data, error, count } = await query.range(from, to)
 
   if (error) throw error
 

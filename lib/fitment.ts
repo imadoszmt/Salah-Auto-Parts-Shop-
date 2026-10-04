@@ -17,7 +17,7 @@ export async function getFitStatus(
   if (!vehicle) return 'unknown'
   if (isUniversal) return 'universal'
 
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const { data: vehicles, error: vehicleError } = await supabase
     .from('vehicles')

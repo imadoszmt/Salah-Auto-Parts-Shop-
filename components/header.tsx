@@ -1,9 +1,9 @@
 'use client'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { buttonVariants } from '@/components/ui/button'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { LogOut } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,7 +19,6 @@ import { createClient } from '@/lib/supabase/client'
 export type HeaderUser = { name: string; email: string; isAdmin: boolean } | null
 
 export function Header({ user }: { user: HeaderUser }) {
-  const pathname = usePathname()
   const router = useRouter()
   const [signingOut, setSigningOut] = useState(false)
 
@@ -49,18 +48,16 @@ export function Header({ user }: { user: HeaderUser }) {
 
           {user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="max-w-40 px-2">
-                  <span className="truncate">{user.name}</span>
-                </Button>
+              <DropdownMenuTrigger className="max-w-40 px-2">
+                <span className="truncate">{user.name}</span>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem asChild>
-                  <Link href="/account">My orders</Link>
+                <DropdownMenuItem onClick={() => router.push('/account')}>
+                  My orders
                 </DropdownMenuItem>
                 {user.isAdmin && (
-                  <DropdownMenuItem asChild>
-                    <Link href="/admin">Admin</Link>
+                  <DropdownMenuItem onClick={() => router.push('/admin')}>
+                    Admin
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuItem onClick={signOut} disabled={signingOut}>
@@ -69,11 +66,14 @@ export function Header({ user }: { user: HeaderUser }) {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          ) : (
-            <Button variant="ghost" asChild>
-              <Link href="/login">Sign in</Link>
-            </Button>
-          )}
+           ) : (
+             <Link
+               href="/login"
+               className={buttonVariants({ variant: "ghost" })}
+             >
+               Sign in
+             </Link>
+           )}
 
           <CartButton />
         </div>

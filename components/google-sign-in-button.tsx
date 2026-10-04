@@ -11,21 +11,30 @@ export function GoogleSignInButton({
   label?: string
 }) {
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const signIn = async () => {
     setLoading(true)
+    setError('')
     const supabase = createClient()
-    await supabase.auth.signInWithOAuth({
+    const { error: signInError } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
         redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
       },
     })
+    if (signInError) {
+      setError(signInError.message)
+      setLoading(false)
+    }
   }
 
   return (
-    <Button type="button" onClick={signIn} disabled={loading} className="w-full">
-      {loading ? 'Redirecting…' : label}
-    </Button>
+    <>
+      <Button type="button" onClick={signIn} disabled={loading} className="w-full">
+        {loading ? 'Redirecting…' : label}
+      </Button>
+      {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
+    </>
   )
 }
