@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Plus, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useCartStore } from '@/stores/cart'
+import { createClient } from '@/lib/supabase/client'
 
 export function AddToCartButton({
   productId,
@@ -24,8 +25,21 @@ export function AddToCartButton({
   const addItem = useCartStore((s) => s.addItem)
   const [justAdded, setJustAdded] = useState(false)
 
-  const handleAdd = () => {
+  const handleAdd = async () => {
     addItem({ productId, name, slug, price, image }, 1)
+    const supabase = createClient()
+    const { data: { session } } = await supabase.auth.getSession()
+    if (session) {
+      const currentQuantity = useCartStore.getState().items.find((item) => item.productId === productId)?.quantity ?? 1
+      const response = await fetch('/api/cart/items', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+        body: JSON.stringify({ productId, quantity: currentQuantity }),
+      })
+      if (!response.ok) {
+        console.error('Could not synchronize cart item with Supabase.')
+      }
+    }
     setJustAdded(true)
     setTimeout(() => setJustAdded(false), 1500)
   }

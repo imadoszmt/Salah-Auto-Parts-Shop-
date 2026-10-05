@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Salah Auto Parts",
+    "owner": "imadoszmt",
+    "slug": "salah-auto-parts",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "salahautoparts",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "plugins": [
+      "expo-status-bar",
+      "expo-web-browser"
+    ]
+  }
+}

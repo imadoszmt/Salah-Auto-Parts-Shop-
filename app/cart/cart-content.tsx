@@ -7,6 +7,8 @@ import { Input } from '@/components/ui/input'
 import { formatPrice } from '@/lib/constants'
 import { selectCartItems, selectCartSubtotal, useCartStore } from '@/stores/cart'
 import { useHydrated } from '@/stores/use-hydrated'
+import { createClient } from '@/lib/supabase/client'
+import { useEffect } from 'react'
 
 export function CartContent({ isSignedIn }: { isSignedIn: boolean }) {
   const hydrated = useHydrated()
@@ -14,6 +16,65 @@ export function CartContent({ isSignedIn }: { isSignedIn: boolean }) {
   const subtotal = useCartStore(selectCartSubtotal)
   const setQuantity = useCartStore((state) => state.setQuantity)
   const removeItem = useCartStore((state) => state.removeItem)
+  const setItems = useCartStore((state) => state.setItems)
+
+  async function syncItem(productId: string, quantity: number) {
+    const supabase = createClient()
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) return
+    await fetch('/api/cart/items', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+      body: JSON.stringify({ productId, quantity }),
+    })
+  }
+
+  async function deleteItem(productId: string) {
+    removeItem(productId)
+    const supabase = createClient()
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session) return
+    await fetch(`/api/cart/items?productId=${encodeURIComponent(productId)}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${session.access_token}` },
+    })
+  }
+
+  useEffect(() => {
+    if (!hydrated || !isSignedIn) return
+    let active = true
+    const supabase = createClient()
+    let channel: ReturnType<typeof supabase.channel> | null = null
+
+    const load = async () => {
+      const { data: { session } } = await supabase.auth.getSession()
+      if (!session) return
+      const response = await fetch('/api/cart', {
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      })
+      if (!response.ok) return
+      const result = await response.json()
+      if (active) setItems(result.items ?? [])
+      if (!channel) {
+        channel = supabase
+          .channel(`cart:${session.user.id}`)
+          .on('postgres_changes', {
+            event: '*',
+            schema: 'public',
+            table: 'cart_items',
+            filter: `user_id=eq.${session.user.id}`,
+          }, () => void load())
+          .subscribe()
+      }
+    }
+    void load()
+    return () => {
+      active = false
+      if (channel) void supabase.removeChannel(channel)
+    }
+  // setItems is a stable Zustand action; the effect intentionally runs on hydration/auth changes.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hydrated, isSignedIn])
 
   if (!hydrated) {
     return <main className="mx-auto max-w-5xl p-4 py-12"><p>Loading your cart…</p></main>
@@ -38,9 +99,13 @@ export function CartContent({ isSignedIn }: { isSignedIn: boolean }) {
                 </div>
                 <Input className="w-20" type="number" min={1} max={99} value={item.quantity}
                   aria-label={`Quantity for ${item.name}`}
-                  onChange={(event) => setQuantity(item.productId, Number(event.target.value) || 1)} />
+                  onChange={(event) => {
+                    const quantity = Number(event.target.value) || 1
+                    setQuantity(item.productId, quantity)
+                    if (isSignedIn) void syncItem(item.productId, quantity)
+                  }} />
                 <p className="w-24 text-right font-semibold">{formatPrice(item.price * item.quantity)}</p>
-                <Button variant="ghost" size="icon" aria-label={`Remove ${item.name}`} onClick={() => removeItem(item.productId)}>
+                <Button variant="ghost" size="icon" aria-label={`Remove ${item.name}`} onClick={() => void deleteItem(item.productId)}>
                   <Trash2 className="h-4 w-4" aria-hidden />
                 </Button>
               </div>

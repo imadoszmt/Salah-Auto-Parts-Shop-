@@ -1,15 +1,15 @@
 import { NextResponse } from 'next/server'
 import { checkoutSchema } from '@/lib/schemas'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { createClient } from '@/lib/supabase/server'
+import { getRequestUser } from '@/lib/cart-api'
 import { sendOrderConfirmation, sendShopNotification, type MailOrder, type MailOrderItem } from '@/lib/mailer'
 
 export const runtime = 'nodejs'
 
 export async function POST(request: Request) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return NextResponse.json({ error: 'Please sign in before checkout.' }, { status: 401 })
+  const session = await getRequestUser(request)
+  if (!session) return NextResponse.json({ error: 'Please sign in before checkout.' }, { status: 401 })
+  const { user } = session
 
   let input: unknown
   try {
