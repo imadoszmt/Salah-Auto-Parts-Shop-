@@ -13,11 +13,17 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "com.imadoszmt.salahautoparts"
     },
     "plugins": [
       "expo-status-bar",
       "expo-web-browser"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "13ba0c39-ea8c-49e7-a08f-7ffd1b443dad"
+      }
+    }
   }
 }
