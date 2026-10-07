@@ -47,7 +47,6 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    setMessage('')
     supabase.from('products').select('id,name,slug,price,brand,images').eq('is_active', true).order('name')
       .then(({ data, error }) => {
         if (error) setMessage(error.message)
@@ -191,7 +190,7 @@ export default function App() {
         renderItem={({ item }) => {
           const image = primaryImage(item.images)
           return <View style={styles.card}>
-            {image ? <Image source={{ uri: storageUrl(image) }} style={styles.image} /> : <View style={styles.imagePlaceholder}><Text style={styles.placeholderText}>AUTO PART</Text></View>}
+            {image ? <Image source={{ uri: storageUrl(image) }} alt={item.name} style={styles.image} /> : <View style={styles.imagePlaceholder}><Text style={styles.placeholderText}>AUTO PART</Text></View>}
             <Text style={styles.name}>{item.name}</Text>{item.brand ? <Text style={styles.brand}>{item.brand}</Text> : null}<Text style={styles.price}>{Number(item.price).toFixed(2)} MAD</Text>
             <TouchableOpacity style={styles.outlineButton} onPress={() => { setAuthMode('signin'); setAuthVisible(true) }}><Text style={styles.outlineButtonText}>Sign in to add</Text></TouchableOpacity>
           </View>
@@ -214,7 +213,7 @@ export default function App() {
           renderItem={({ item }) => {
             const image = primaryImage(item.images)
             return <View style={styles.card}>
-              {image ? <Image source={{ uri: storageUrl(image) }} style={styles.image} /> : <View style={styles.imagePlaceholder}><Text style={styles.placeholderText}>AUTO PART</Text></View>}
+              {image ? <Image source={{ uri: storageUrl(image) }} alt={item.name} style={styles.image} /> : <View style={styles.imagePlaceholder}><Text style={styles.placeholderText}>AUTO PART</Text></View>}
               <Text style={styles.name}>{item.name}</Text>
               {item.brand ? <Text style={styles.brand}>{item.brand}</Text> : null}
               <Text style={styles.price}>{Number(item.price).toFixed(2)} MAD</Text>

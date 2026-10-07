@@ -3,17 +3,17 @@ import { SHOP_NAME, SHOP_PHONE } from '@/lib/constants'
 
 export function Footer() {
   return (
-    <footer className="border-t bg-muted/40">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-3">
+    <footer className="mt-16 border-t border-slate-200 bg-slate-950 text-slate-300">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-semibold">{SHOP_NAME}</p>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <div className="flex items-center gap-2 text-white"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 font-black">S</span><p className="font-bold">{SHOP_NAME}</p></div>
+          <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">
             Quality parts, honest fitment checks. Payment is arranged directly with us — no
             surprise online fees.
           </p>
         </div>
         <div className="text-sm">
-          <p className="font-medium">Contact</p>
+          <p className="font-semibold text-white">Need help?</p>
           {SHOP_PHONE ? (
             <p className="mt-2">
               <a href={`tel:${SHOP_PHONE}`} className="hover:underline">
@@ -23,35 +23,35 @@ export function Footer() {
           ) : (
             <p className="mt-2 text-muted-foreground">Phone number coming soon</p>
           )}
-          <p className="mt-1 text-muted-foreground">Open Monday – Saturday, 9am – 7pm</p>
+          <p className="mt-2 text-slate-400">Open Monday – Saturday, 9am – 7pm</p>
         </div>
         <div className="text-sm">
-          <p className="font-medium">Shop</p>
-          <ul className="mt-2 space-y-1">
+          <p className="font-semibold text-white">Explore</p>
+          <ul className="mt-3 space-y-2 text-slate-400">
             <li>
-              <Link href="/products" className="hover:underline">
+              <Link href="/products" className="transition-colors hover:text-white">
                 All parts
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:underline">
+              <Link href="/about" className="transition-colors hover:text-white">
                 About us
               </Link>
             </li>
             <li>
-              <Link href="/returns" className="hover:underline">
+              <Link href="/returns" className="transition-colors hover:text-white">
                 Returns &amp; warranty
               </Link>
             </li>
             <li>
-              <Link href="/account" className="hover:underline">
+              <Link href="/account" className="transition-colors hover:text-white">
                 My orders
               </Link>
             </li>
           </ul>
         </div>
       </div>
-      <div className="border-t py-4 text-center text-xs text-muted-foreground">
+      <div className="border-t border-white/10 py-4 text-center text-xs text-slate-500">
         &copy; {new Date().getFullYear()} {SHOP_NAME}
       </div>
     </footer>
