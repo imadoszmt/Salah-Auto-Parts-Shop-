@@ -13,6 +13,7 @@ export function AddToCartButton({
   image,
   disabled = false,
   label = 'Add to cart',
+  className,
 }: {
   productId: string
   name: string
@@ -21,6 +22,7 @@ export function AddToCartButton({
   image: string | null
   disabled?: boolean
   label?: string
+  className?: string
 }) {
   const addItem = useCartStore((s) => s.addItem)
   const [justAdded, setJustAdded] = useState(false)
@@ -48,6 +50,7 @@ export function AddToCartButton({
     <Button
       type="button"
       size="sm"
+      className={className}
       onClick={handleAdd}
       disabled={disabled || justAdded}
       aria-label={`Add ${name} to cart`}
