@@ -41,13 +41,13 @@ export function Header({ user }: { user: HeaderUser }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
-      <div className="border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-center text-xs font-medium text-slate-200">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#fbfcfb]/95 backdrop-blur">
+      <div className="border-b border-slate-200/80 bg-slate-100/80 px-4 py-2.5 text-center text-xs font-medium text-slate-600">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
-          <BadgeCheck className="h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+          <BadgeCheck className="h-4 w-4 shrink-0 text-amber-700" aria-hidden />
           <span>
-            <span className="font-semibold text-amber-300">Fitment help included</span>
-            <span className="mx-2 text-slate-600">|</span>
+            <span className="font-semibold text-slate-800">Fitment help included</span>
+            <span className="mx-2 text-slate-300">|</span>
             Delivery and payment confirmed by phone
           </span>
         </div>

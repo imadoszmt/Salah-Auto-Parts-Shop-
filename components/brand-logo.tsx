@@ -7,14 +7,14 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
       <Image
         src="/salah-auto-parts-mark.svg"
         alt=""
-        width={compact ? 36 : 40}
-        height={compact ? 36 : 40}
+        width={compact ? 34 : 38}
+        height={compact ? 34 : 38}
         priority
         aria-hidden
       />
       {!compact && (
-        <span className="text-sm font-extrabold leading-tight tracking-tight text-slate-950">
-          Salah <span className="text-slate-600">Auto Parts</span>
+        <span className="text-sm font-bold leading-tight tracking-tight text-slate-800">
+          Salah <span className="font-medium text-slate-500">Auto Parts</span>
         </span>
       )}
       {compact && <span className="sr-only">{SHOP_NAME}</span>}
