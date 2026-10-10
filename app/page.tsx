@@ -26,7 +26,7 @@ export default async function Home() {
               <Link href="/products" className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3.5 font-bold text-slate-950 shadow-lg shadow-amber-950/15 transition hover:bg-amber-300">Browse all parts <ArrowRight className="h-4 w-4" /></Link>
               <Link href="/about" className="rounded-xl border border-white/15 px-5 py-3.5 font-bold text-white transition hover:bg-white/10">Why choose us?</Link>
             </div>
-            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300"><span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-blue-400" /> Fitment guidance</span><span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-blue-400" /> Reliable delivery</span></div>
+            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300"><span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-300" /> Fitment guidance</span><span className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-amber-300" /> Reliable delivery</span></div>
           </div>
           <div className="relative hidden lg:block">
           <div className="relative overflow-hidden rounded-3xl border border-slate-700 bg-slate-900/80 p-8 shadow-2xl">
@@ -52,7 +52,7 @@ export default async function Home() {
           <Link
             key={p.id}
             href={`/products/${p.slug}`}
-            className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-xl hover:shadow-slate-950/10"
+            className="motion-card group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
           >
             <div className="relative flex aspect-square items-center justify-center overflow-hidden bg-slate-100">
               {primaryImagePath(p.images) ? (
@@ -60,7 +60,7 @@ export default async function Home() {
                 <img
                   src={storageImageUrl(primaryImagePath(p.images)!)}
                   alt={p.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  className="motion-card-image h-full w-full object-cover"
                 />
               ) : (
                 <span className="text-sm text-muted-foreground">No image</span>

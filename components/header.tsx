@@ -33,7 +33,7 @@ export function Header({ user }: { user: HeaderUser }) {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
       <div className="hidden bg-slate-950 py-2 text-center text-xs font-medium tracking-wide text-slate-200 sm:block">
-        <span className="text-blue-300">Free fitment guidance</span>
+        <span className="text-amber-300">Free fitment guidance</span>
         <span className="mx-2 text-slate-600">•</span>
         Order online and we’ll call to confirm delivery and payment
       </div>
@@ -52,9 +52,9 @@ export function Header({ user }: { user: HeaderUser }) {
         <div className="min-w-0 flex-1 max-w-xl"><SearchForm /></div>
 
         <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-600 xl:flex">
-          <Link href="/products" className="transition-colors hover:text-blue-600">Shop parts</Link>
-          <Link href="/about" className="transition-colors hover:text-blue-600">About us</Link>
-          <Link href="/returns" className="transition-colors hover:text-blue-600">Warranty</Link>
+          <Link href="/products" className="motion-link">Shop parts</Link>
+          <Link href="/about" className="motion-link">About us</Link>
+          <Link href="/returns" className="motion-link">Warranty</Link>
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">

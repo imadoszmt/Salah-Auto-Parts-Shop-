@@ -49,7 +49,7 @@ export default async function Products({
           <Link
             key={p.id}
             href={`/products/${p.slug}`}
-            className="group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-xl"
+            className="motion-card group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
           >
             <div className="flex aspect-square items-center justify-center overflow-hidden bg-slate-100">
               {primaryImagePath(p.images) ? (
@@ -57,7 +57,7 @@ export default async function Products({
                 <img
                   src={storageImageUrl(primaryImagePath(p.images)!)}
                   alt={p.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  className="motion-card-image h-full w-full object-cover"
                 />
               ) : (
                 <span className="text-sm text-muted-foreground">No image</span>

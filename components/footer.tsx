@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-slate-200 bg-slate-950 text-slate-300">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-2 text-white"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 font-black">S</span><p className="font-bold">{SHOP_NAME}</p></div>
+          <div className="flex items-center gap-2 text-white"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400 font-black text-slate-950">S</span><p className="font-bold">{SHOP_NAME}</p></div>
           <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">
             Quality parts, honest fitment checks. Payment is arranged directly with us — no
             surprise online fees.

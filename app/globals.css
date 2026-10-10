@@ -48,6 +48,9 @@
 }
 
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --background: oklch(0.975 0.012 88);
   --foreground: oklch(0.22 0.025 250);
   --card: oklch(1 0 0);
@@ -131,6 +134,53 @@
   @layer utilities {
     .text-balance {
       text-wrap: balance;
+    }
+  }
+
+  .motion-card {
+    transition:
+      transform 180ms var(--ease-out),
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .motion-card-image {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .motion-link {
+    transition: color 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .motion-card:hover {
+      transform: translateY(-0.25rem);
+      border-color: oklch(0.78 0.12 83);
+      box-shadow: 0 20px 35px oklch(0.22 0.025 250 / 0.1);
+    }
+
+    .motion-card:hover .motion-card-image {
+      transform: scale(1.03);
+    }
+
+    .motion-link:hover {
+      color: oklch(0.48 0.11 75);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 160ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 160ms !important;
+    }
+
+    .motion-card:hover,
+    .motion-card:hover .motion-card-image {
+      transform: none !important;
     }
   }
 }

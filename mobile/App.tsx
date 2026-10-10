@@ -148,7 +148,7 @@ export default function App() {
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not place order.') }
   }
 
-  if (loading) return <View style={styles.center}><ActivityIndicator size="large" color="#f97316" /></View>
+  if (loading) return <View style={styles.center}><ActivityIndicator size="large" color="#d5a542" /></View>
   if (!session && authVisible) return (
     <SafeAreaView style={styles.authScreen}>
       <StatusBar style="light" />
@@ -204,7 +204,7 @@ export default function App() {
       <StatusBar style="dark" />
       <View style={styles.header}>
         <View><Text style={styles.title}>Salah Auto Parts</Text><Text style={styles.tagline}>Quality parts. Reliable service.</Text></View>
-        <Text style={styles.headerIcon}>⚙</Text>
+        <View style={styles.headerBrandMark}><Text style={styles.headerBrandIcon}>S</Text></View>
       </View>
       {message ? <Text style={styles.notice}>{message}</Text> : null}
       {tab === 'shop' ? (
@@ -240,7 +240,7 @@ export default function App() {
       ) : (
         <ScrollView contentContainerStyle={styles.list}><Text style={styles.sectionTitle}>About Salah Auto Parts</Text><Text style={styles.body}>We supply dependable auto parts for drivers and workshops. Our team helps you find the right part and delivers it with care.</Text><Text style={styles.sectionTitle}>Warranty and returns</Text><Text style={styles.body}>Contact our shop if your part is damaged or incorrect. Keep your order details and packaging available so we can assist quickly.</Text></ScrollView>
       )}
-      <View style={styles.nav}>{([['shop', 'Shop'], ['cart', `Cart (${cartCount})`], ['orders', 'Orders'], ['account', 'Account'], ['info', 'Info']] as [Tab, string][]).map(([value, label]) => <TouchableOpacity key={value} style={[styles.navItem, tab === value && styles.navActive]} onPress={() => setTab(value)}><Text style={[styles.navText, tab === value && styles.navTextActive]}>{label}</Text></TouchableOpacity>)}</View>
+      <View style={styles.nav}>{([['shop', 'Shop'], ['cart', `Cart (${cartCount})`], ['orders', 'Orders'], ['account', 'Account'], ['info', 'Info']] as [Tab, string][]).map(([value, label]) => <TouchableOpacity key={value} activeOpacity={0.8} accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: tab === value }} style={[styles.navItem, tab === value && styles.navActive]} onPress={() => setTab(value)}><Text style={[styles.navText, tab === value && styles.navTextActive]}>{label}</Text></TouchableOpacity>)}</View>
     </SafeAreaView>
   )
 }
@@ -248,7 +248,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f5f3ee' }, authScreen: { flex: 1, padding: 24, justifyContent: 'center', backgroundColor: '#1f2933' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#f5f3ee' }, header: { padding: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#e4e1da' }, publicHeader: { padding: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#fff', borderBottomWidth: 1, borderBottomColor: '#e4e1da' },
-  title: { fontSize: 21, fontWeight: '800', color: '#1f2933' }, tagline: { color: '#737b83', marginTop: 3 }, headerIcon: { fontSize: 27, color: '#5b6570' }, headerSignIn: { borderRadius: 9, backgroundColor: '#374151', paddingHorizontal: 15, paddingVertical: 11 }, headerSignInText: { color: '#fff', fontWeight: '700' },
+  title: { fontSize: 21, fontWeight: '800', color: '#1f2933' }, tagline: { color: '#737b83', marginTop: 3 }, headerBrandMark: { width: 34, height: 34, borderRadius: 9, backgroundColor: '#d5a542', alignItems: 'center', justifyContent: 'center' }, headerBrandIcon: { fontSize: 18, fontWeight: '900', color: '#1f2933' }, headerSignIn: { borderRadius: 9, backgroundColor: '#374151', paddingHorizontal: 15, paddingVertical: 11 }, headerSignInText: { color: '#fff', fontWeight: '700' },
   authTitle: { fontSize: 30, fontWeight: '800', color: '#fff', textAlign: 'center' }, authSubtitle: { color: '#c8c9c5', textAlign: 'center', marginBottom: 28, marginTop: 8 },
   brandMark: { alignSelf: 'center', backgroundColor: '#d5a542', borderRadius: 16, width: 64, height: 64, alignItems: 'center', justifyContent: 'center', marginBottom: 18 }, brandIcon: { fontSize: 32, fontWeight: '900', color: '#1f2933' },
   input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#ddd9d0', borderRadius: 10, minHeight: 52, padding: 14, marginBottom: 12, color: '#1f2933' },
