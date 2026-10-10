@@ -45,7 +45,7 @@ export function Header({ user }: { user: HeaderUser }) {
         <span className="mx-2 text-slate-600">•</span>
         Order online and we’ll call to confirm delivery and payment
       </div>
-      <div className="mx-auto flex min-h-18 max-w-7xl items-center gap-3 px-4 py-3 lg:gap-7">
+      <div className="mx-auto flex min-h-18 max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:gap-7 lg:px-8">
         <Link
           href="/"
           className="group flex shrink-0 items-center gap-2.5"
@@ -57,7 +57,7 @@ export function Header({ user }: { user: HeaderUser }) {
           </span>
         </Link>
 
-        <div className="min-w-0 flex-1 max-w-xl"><SearchForm /></div>
+        <div className="min-w-0 max-w-xl flex-1"><SearchForm /></div>
 
         <nav className="hidden items-center gap-5 text-sm font-semibold text-slate-600 xl:flex">
           <Link href="/products" className="motion-link">Shop parts</Link>

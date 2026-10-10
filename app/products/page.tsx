@@ -1,7 +1,5 @@
-import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
-import { formatPrice } from '@/lib/constants'
-import { primaryImagePath, storageImageUrl } from '@/lib/image-url'
+import { ProductCard } from '@/components/product-card'
 
 export default async function Products({
   searchParams,
@@ -13,7 +11,7 @@ export default async function Products({
 
   let query = supabase
     .from('products')
-    .select('id, slug, name, price, brand, sku, images')
+    .select('id, sku, slug, name, price, stock_quantity, brand, images, is_universal')
     .eq('is_active', true)
     .order('name')
 
@@ -44,32 +42,12 @@ export default async function Products({
       {!error && !products?.length && <p className="rounded-2xl border border-dashed p-10 text-center text-slate-500">No parts found.</p>}
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {products?.map((p) => (
-          <Link
-            key={p.id}
-            href={`/products/${p.slug}`}
-            className="motion-card group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
-          >
-            <div className="flex aspect-square items-center justify-center overflow-hidden bg-slate-100">
-              {primaryImagePath(p.images) ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={storageImageUrl(primaryImagePath(p.images)!)}
-                  alt={p.name}
-                  className="motion-card-image h-full w-full object-cover"
-                />
-              ) : (
-                <span className="text-sm text-muted-foreground">No image</span>
-              )}
-            </div>
-            <div className="p-5">
-              <h2 className="font-bold text-slate-900">{p.name}</h2>
-              <p className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-400">
-                {p.brand} · {p.sku}
-              </p>
-              <p className="mt-3 text-lg font-black text-slate-800">{formatPrice(Number(p.price))}</p>
-            </div>
-          </Link>
+        {products?.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            fitStatus={product.is_universal ? 'universal' : 'unknown'}
+          />
         ))}
       </div>
     </main>
