@@ -15,6 +15,8 @@ import { VehicleSelector } from '@/components/vehicle-selector'
 import { CartButton } from '@/components/cart-button'
 import { SHOP_NAME } from '@/lib/constants'
 import { createClient } from '@/lib/supabase/client'
+import { BrandLogo } from '@/components/brand-logo'
+import { BadgeCheck } from 'lucide-react'
 import {
   Sheet,
   SheetContent,
@@ -40,10 +42,15 @@ export function Header({ user }: { user: HeaderUser }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
-      <div className="hidden bg-slate-900 py-2 text-center text-xs font-medium tracking-wide text-slate-200 sm:block">
-        <span className="text-amber-300">Fitment guidance available</span>
-        <span className="mx-2 text-slate-600">|</span>
-        Delivery and payment confirmed by phone
+      <div className="border-b border-slate-800 bg-slate-900 px-4 py-2.5 text-center text-xs font-medium text-slate-200">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
+          <BadgeCheck className="h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+          <span>
+            <span className="font-semibold text-amber-300">Fitment help included</span>
+            <span className="mx-2 text-slate-600">|</span>
+            Delivery and payment confirmed by phone
+          </span>
+        </div>
       </div>
       <div className="mx-auto flex min-h-18 max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:gap-7 lg:px-8">
         <Link
@@ -51,10 +58,7 @@ export function Header({ user }: { user: HeaderUser }) {
           className="group flex shrink-0 items-center gap-2.5"
           aria-label={SHOP_NAME}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-lg font-black text-amber-300">S</span>
-          <span className="hidden text-sm font-extrabold leading-tight tracking-tight text-slate-950 sm:block">
-            Salah <span className="text-slate-600">Auto Parts</span>
-          </span>
+          <BrandLogo />
         </Link>
 
         <div className="min-w-0 max-w-xl flex-1"><SearchForm /></div>
