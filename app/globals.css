@@ -127,6 +127,16 @@
     @apply bg-background text-foreground antialiased;
     background-image: radial-gradient(circle at 15% 0%, oklch(1 0 0 / 0.8), transparent 34rem);
   }
+
+  ::selection {
+    background: oklch(0.82 0.12 83 / 0.45);
+    color: oklch(0.22 0.025 250);
+  }
+
+  :focus-visible {
+    outline: 2px solid oklch(0.68 0.12 83);
+    outline-offset: 3px;
+  }
   html {
     @apply font-sans;
   }
@@ -150,6 +160,40 @@
 
   .motion-link {
     transition: color 150ms ease;
+  }
+
+  @keyframes workshop-copy-arrival {
+    from {
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes workshop-panel-arrival {
+    from {
+      opacity: 0;
+      filter: blur(3px);
+      transform: translateX(1rem);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateX(0);
+    }
+  }
+
+  .motion-hero-copy {
+    animation: workshop-copy-arrival 650ms var(--ease-out) both;
+  }
+
+  .motion-workshop-panel {
+    animation: workshop-panel-arrival 700ms 90ms var(--ease-out) both;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -181,6 +225,11 @@
     .motion-card:hover,
     .motion-card:hover .motion-card-image {
       transform: none !important;
+    }
+
+    .motion-hero-copy,
+    .motion-workshop-panel {
+      animation: none !important;
     }
   }
 }

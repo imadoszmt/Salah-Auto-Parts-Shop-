@@ -2,6 +2,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+This project requires Node.js 22 or newer. The `.nvmrc` file selects Node 22
+for local version managers, and Vercel reads the same requirement from
+`package.json`.
+
 First, run the development server:
 
 ```bash

@@ -15,6 +15,14 @@ import { VehicleSelector } from '@/components/vehicle-selector'
 import { CartButton } from '@/components/cart-button'
 import { SHOP_NAME } from '@/lib/constants'
 import { createClient } from '@/lib/supabase/client'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet'
 
 export type HeaderUser = { name: string; email: string; isAdmin: boolean } | null
 
@@ -92,7 +100,38 @@ export function Header({ user }: { user: HeaderUser }) {
            )}
 
           <CartButton />
-           <Menu className="ml-1 h-5 w-5 text-slate-500 xl:hidden" />
+          <Sheet>
+            <SheetTrigger
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 xl:hidden"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-5 w-5" aria-hidden />
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[min(22rem,calc(100%-2rem))]">
+              <SheetHeader>
+                <SheetTitle>Browse Salah Auto Parts</SheetTitle>
+                <SheetDescription>
+                  Find parts, check fitment, and get help with your order.
+                </SheetDescription>
+              </SheetHeader>
+              <nav className="flex flex-col gap-1 px-4" aria-label="Mobile navigation">
+                {[
+                  ['/products', 'Shop parts'],
+                  ['/about', 'About us'],
+                  ['/returns', 'Warranty'],
+                  ['/account', 'My orders'],
+                ].map(([href, label]) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="rounded-lg px-3 py-3 font-medium transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>

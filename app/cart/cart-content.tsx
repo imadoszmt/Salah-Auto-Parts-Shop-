@@ -77,14 +77,18 @@ export function CartContent({ isSignedIn }: { isSignedIn: boolean }) {
   }, [hydrated, isSignedIn])
 
   if (!hydrated) {
-    return <main className="mx-auto max-w-5xl p-4 py-12"><p>Loading your cart…</p></main>
+    return (
+      <main className="mx-auto max-w-5xl p-4 py-16" aria-live="polite">
+        <p className="text-center text-sm text-muted-foreground">Loading your cart…</p>
+      </main>
+    )
   }
 
   return (
     <main className="mx-auto max-w-5xl p-4 py-10">
       <h1 className="text-3xl font-bold">Your cart</h1>
       {!items.length ? (
-        <div className="mt-8 rounded-xl border p-8 text-center">
+        <div className="mt-8 rounded-xl border bg-card p-8 text-center shadow-sm">
           <p className="text-muted-foreground">Your cart is empty.</p>
           <Link href="/products" className={`${buttonVariants()} mt-4`}>Browse parts</Link>
         </div>
@@ -92,20 +96,20 @@ export function CartContent({ isSignedIn }: { isSignedIn: boolean }) {
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
           <div className="space-y-3">
             {items.map((item) => (
-              <div key={item.productId} className="flex items-center gap-4 rounded-xl border p-4">
+              <div key={item.productId} className="grid gap-4 rounded-xl border bg-card p-4 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-center">
                 <div className="min-w-0 flex-1">
                   <Link href={`/products/${item.slug}`} className="font-medium hover:underline">{item.name}</Link>
                   <p className="text-sm text-muted-foreground">{formatPrice(item.price)} each</p>
                 </div>
-                <Input className="w-20" type="number" min={1} max={99} value={item.quantity}
+                <Input className="w-full sm:w-20" type="number" min={1} max={99} value={item.quantity}
                   aria-label={`Quantity for ${item.name}`}
                   onChange={(event) => {
                     const quantity = Number(event.target.value) || 1
                     setQuantity(item.productId, quantity)
                     if (isSignedIn) void syncItem(item.productId, quantity)
                   }} />
-                <p className="w-24 text-right font-semibold">{formatPrice(item.price * item.quantity)}</p>
-                <Button variant="ghost" size="icon" aria-label={`Remove ${item.name}`} onClick={() => void deleteItem(item.productId)}>
+                <p className="font-semibold sm:w-24 sm:text-right">{formatPrice(item.price * item.quantity)}</p>
+                <Button className="justify-self-end" variant="ghost" size="icon" aria-label={`Remove ${item.name}`} onClick={() => void deleteItem(item.productId)}>
                   <Trash2 className="h-4 w-4" aria-hidden />
                 </Button>
               </div>

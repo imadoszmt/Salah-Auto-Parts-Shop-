@@ -29,8 +29,7 @@ export default async function Products({
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 rounded-3xl bg-slate-950 px-6 py-10 text-white sm:px-10">
-        <p className="text-sm font-bold uppercase tracking-[0.16em] text-amber-300">Salah Auto Parts catalog</p>
-        <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
         {term ? `Results for "${term}"` : 'All parts'}
         </h1>
         <p className="mt-3 max-w-xl text-slate-300">Browse quality parts and find what your vehicle needs. Need help with fitment? We’re here to help.</p>
@@ -49,7 +48,7 @@ export default async function Products({
           <Link
             key={p.id}
             href={`/products/${p.slug}`}
-            className="motion-card group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+            className="motion-card group overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-500"
           >
             <div className="flex aspect-square items-center justify-center overflow-hidden bg-slate-100">
               {primaryImagePath(p.images) ? (
