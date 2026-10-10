@@ -40,10 +40,10 @@ export function Header({ user }: { user: HeaderUser }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur">
-      <div className="hidden bg-slate-950 py-2 text-center text-xs font-medium tracking-wide text-slate-200 sm:block">
-        <span className="text-amber-300">Free fitment guidance</span>
-        <span className="mx-2 text-slate-600">•</span>
-        Order online and we’ll call to confirm delivery and payment
+      <div className="hidden bg-slate-900 py-2 text-center text-xs font-medium tracking-wide text-slate-200 sm:block">
+        <span className="text-amber-300">Fitment guidance available</span>
+        <span className="mx-2 text-slate-600">|</span>
+        Delivery and payment confirmed by phone
       </div>
       <div className="mx-auto flex min-h-18 max-w-7xl items-center gap-3 px-4 py-3 sm:px-6 lg:gap-7 lg:px-8">
         <Link
@@ -51,7 +51,7 @@ export function Header({ user }: { user: HeaderUser }) {
           className="group flex shrink-0 items-center gap-2.5"
           aria-label={SHOP_NAME}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-lg font-black text-amber-300 shadow-lg shadow-slate-900/20">S</span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800 text-lg font-black text-amber-300">S</span>
           <span className="hidden text-sm font-extrabold leading-tight tracking-tight text-slate-950 sm:block">
             Salah <span className="text-slate-600">Auto Parts</span>
           </span>

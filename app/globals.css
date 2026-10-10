@@ -126,7 +126,6 @@
   body {
     @apply bg-background text-foreground antialiased;
     line-height: 1.5;
-    background-image: radial-gradient(circle at 15% 0%, oklch(1 0 0 / 0.8), transparent 34rem);
   }
 
   ::selection {

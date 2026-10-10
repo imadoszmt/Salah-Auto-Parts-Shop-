@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { ProductCard } from '@/components/product-card'
 import { primaryImagePath, storageImageUrl } from '@/lib/image-url'
 
@@ -22,20 +22,19 @@ export default async function Home() {
 
   return (
     <main>
-      <section className="relative overflow-hidden bg-slate-950">
-        <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <section className="relative overflow-hidden border-b border-stone-200 bg-[#f4f2eb]">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8 lg:py-16">
           <div className="motion-hero-copy relative">
-            <h1 className="max-w-2xl text-balance text-4xl font-black tracking-tight text-white sm:text-6xl">Practical parts.<br /><span className="text-amber-300">Reliable service.</span></h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">Find dependable parts for your car, get fitment guidance, and order with a straightforward confirmation from our team.</p>
+            <h1 className="max-w-xl text-balance text-4xl font-black tracking-[-0.04em] text-slate-950 sm:text-6xl">Practical parts.<br /><span className="text-slate-600">Reliable service.</span></h1>
+            <p className="mt-6 max-w-lg text-lg leading-8 text-slate-600">Find the right part, check fitment, and order with a clear confirmation from our team.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/products" className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3.5 font-bold text-slate-950 shadow-lg shadow-amber-950/15 transition hover:bg-amber-300">Browse all parts <ArrowRight className="h-4 w-4" /></Link>
-              <Link href="/about" className="rounded-xl border border-white/15 px-5 py-3.5 font-bold text-white transition hover:bg-white/10">Why choose us?</Link>
+              <Link href="/products" className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-3.5 font-bold text-slate-950 shadow-sm transition hover:bg-amber-300">Browse parts <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/about" className="rounded-xl border border-slate-300 bg-white/60 px-5 py-3.5 font-bold text-slate-800 transition hover:bg-white">Why choose us?</Link>
             </div>
           </div>
-          <div className="motion-workshop-panel relative hidden lg:block">
-          <div className="relative overflow-hidden rounded-3xl border border-slate-700 bg-slate-900 shadow-2xl">
-            <div className="aspect-[4/3] bg-slate-800">
+          <div className="motion-workshop-panel relative">
+          <div className="relative overflow-hidden rounded-3xl border border-stone-300 bg-white shadow-[0_18px_45px_oklch(0.22_0.025_250_/_0.12)]">
+            <div className="aspect-[4/3] bg-slate-100">
               {featuredImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -44,21 +43,18 @@ export default async function Home() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center px-8 text-center text-sm text-slate-400">
+                <div className="flex h-full items-center justify-center px-8 text-center text-sm text-slate-500">
                   Browse the catalog to find the right part for your vehicle.
                 </div>
               )}
             </div>
-            <div className="flex items-center justify-between gap-4 border-t border-slate-700 px-5 py-4">
+            <div className="flex items-center justify-between gap-4 border-t border-stone-200 px-5 py-4">
               <div>
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500">
-                  Workshop-ready parts
-                </p>
-                <p className="mt-1 font-semibold text-white">
+                <p className="text-sm font-medium text-slate-500">Featured part</p>
+                <p className="mt-1 font-semibold text-slate-950">
                   {featuredProduct?.name ?? 'Fitment guidance when you need it'}
                 </p>
               </div>
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-amber-300" aria-hidden />
             </div>
           </div>
           </div>
